@@ -1,3 +1,9 @@
+-- Wafior & Piggy | KOM120F | PostgreSQL 16+
+-- Di DBeaver pilih database tujuan, buka file, lalu Execute SQL Script.
+-- Instal sekali pada schema baru. Seluruh instalasi dan contoh data bersifat atomik.
+-- Untuk pesanan baru: BEGIN, INSERT induk, subclass, detail, lalu COMMIT.
+-- Kirim melalui UPDATE status='dikirim', kemudian 'selesai'. Stok bergerak saat dikirim.
+-- Alokasi/pengeluaran otomatis menghasilkan mutasi. Input manual hanya untuk stok masuk.
 BEGIN;
 CREATE SCHEMA wafior_piggy;
 SET LOCAL search_path TO wafior_piggy, pg_catalog;
@@ -397,6 +403,7 @@ INSERT INTO pengeluaran_acara(id_acara,id_produk,tgl_out,jenis_pengeluaran,jumla
     ('A2','P5','2026-12-03','sponsor',5,0);
 COMMIT;
 
+-- Ringkasan untuk pemeriksaan setelah instalasi.
 SELECT * FROM wafior_piggy.v_stok_toko ORDER BY substring(id_produk FROM 2)::bigint;
 SELECT * FROM wafior_piggy.v_stok_acara ORDER BY id_acara,id_produk;
 SELECT kanal,sum(omzet) AS omzet_rupiah FROM wafior_piggy.v_omzet GROUP BY kanal ORDER BY kanal;

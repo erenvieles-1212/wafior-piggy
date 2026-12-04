@@ -49,6 +49,10 @@
     {
       "source": "/pesanan/delete.php",
       "destination": "/api/index.php?page=pesanan/delete"
+    },
+    {
+      "source": "/kelola.php",
+      "destination": "/api/index.php?page=kelola"
     }
   ]
 }
