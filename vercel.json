@@ -1,0 +1,54 @@
+{
+  "outputDirectory": "public",
+  "functions": {
+    "api/index.php": {
+      "runtime": "vercel-php@0.8.0"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/api/index.php?page=index"
+    },
+    {
+      "source": "/index.php",
+      "destination": "/api/index.php?page=index"
+    },
+    {
+      "source": "/login.php",
+      "destination": "/api/index.php?page=login"
+    },
+    {
+      "source": "/logout.php",
+      "destination": "/api/index.php?page=logout"
+    },
+    {
+      "source": "/stok.php",
+      "destination": "/api/index.php?page=stok"
+    },
+    {
+      "source": "/acara.php",
+      "destination": "/api/index.php?page=acara"
+    },
+    {
+      "source": "/omzet.php",
+      "destination": "/api/index.php?page=omzet"
+    },
+    {
+      "source": "/pesanan/index.php",
+      "destination": "/api/index.php?page=pesanan/index"
+    },
+    {
+      "source": "/pesanan/create.php",
+      "destination": "/api/index.php?page=pesanan/create"
+    },
+    {
+      "source": "/pesanan/edit.php",
+      "destination": "/api/index.php?page=pesanan/edit"
+    },
+    {
+      "source": "/pesanan/delete.php",
+      "destination": "/api/index.php?page=pesanan/delete"
+    }
+  ]
+}
